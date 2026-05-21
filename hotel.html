@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hotels | BookIt</title>
+  <link rel="stylesheet" href="hotel.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <a href="index.html" class="logo">🎬 BookIt</a>
+  <div class="nav-links">
+    <a href="index.html">Movies</a>
+    <a href="food.html">Food</a>
+    <a href="hotel.html" class="active">Hotels</a>
+    <a href="offers.html">Offers</a>
+  </div>
+  <a href="login.html" class="btn-login" id="loginBtn">Login</a>
+</nav>
+
+<!-- SEARCH HERO -->
+<section class="hotel-hero">
+  <div class="hero-inner">
+    <p class="hero-tag">🏨 Premium Stays</p>
+    <h1>Find Your Perfect<br/><span>Stay in Ludhiana</span></h1>
+    <div class="search-form">
+      <div class="form-group">
+        <label><i class="fa fa-search"></i> Search Hotel</label>
+        <input type="text" id="searchInput" placeholder="Hotel name or location..." oninput="filterHotels()"/>
+      </div>
+      <div class="form-group">
+        <label><i class="fa fa-calendar"></i> Check-In</label>
+        <input type="date" id="checkIn" min="" onchange="updateCheckout()"/>
+      </div>
+      <div class="form-group">
+        <label><i class="fa fa-calendar-check"></i> Check-Out</label>
+        <input type="date" id="checkOut"/>
+      </div>
+      <div class="form-group">
+        <label><i class="fa fa-users"></i> Guests</label>
+        <select id="guestCount">
+          <option value="1">1 Guest</option>
+          <option value="2" selected>2 Guests</option>
+          <option value="3">3 Guests</option>
+          <option value="4">4 Guests</option>
+        </select>
+      </div>
+      <button class="search-btn" onclick="filterHotels()">Search Hotels</button>
+    </div>
+  </div>
+</section>
+
+<!-- STAR FILTER -->
+<div class="filter-strip">
+  <span class="filter-label">Filter by stars:</span>
+  <div class="star-filters">
+    <button class="star-btn active" data-stars="all" onclick="filterByStar(this, 'all')">All</button>
+    <button class="star-btn" data-stars="5" onclick="filterByStar(this, 5)">⭐⭐⭐⭐⭐</button>
+    <button class="star-btn" data-stars="4" onclick="filterByStar(this, 4)">⭐⭐⭐⭐</button>
+    <button class="star-btn" data-stars="3" onclick="filterByStar(this, 3)">⭐⭐⭐</button>
+    <button class="star-btn" data-stars="2" onclick="filterByStar(this, 2)">⭐⭐</button>
+  </div>
+</div>
+
+<!-- HOTELS GRID -->
+<section class="hotels-section">
+  <div class="hotels-grid" id="hotelsGrid"></div>
+  <div class="empty-state" id="emptyState" style="display:none">
+    <span>🏨</span><p>No hotels found matching your criteria</p>
+  </div>
+</section>
+
+<!-- HOTEL DETAIL MODAL -->
+<div class="modal-overlay" id="hotelModal" style="display:none">
+  <div class="modal-card large">
+    <button class="modal-close" onclick="closeHotelModal()"><i class="fa fa-times"></i></button>
+    <div id="hotelModalContent"></div>
+  </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="bookingModal" style="display:none">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeBookingModal()"><i class="fa fa-times"></i></button>
+    <h2 class="modal-title">Confirm Booking</h2>
+    <div id="bookingDetails"></div>
+    <div class="form-field">
+      <label>Special Requests (optional)</label>
+      <textarea id="specialReq" rows="3" placeholder="Early check-in, extra bed, etc."></textarea>
+    </div>
+    <div class="offer-row">
+      <input type="text" id="hotelOfferInput" placeholder="Offer code"/>
+      <button onclick="applyHotelOffer()">Apply</button>
+    </div>
+    <div id="bookingSummary"></div>
+    <button class="confirm-btn" onclick="confirmBooking()">Confirm & Pay 🏨</button>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal" style="display:none">
+  <div class="modal-card">
+    <div class="success-anim">🎉</div>
+    <h2>Booking Confirmed!</h2>
+    <p id="successText"></p>
+    <div class="success-details" id="successDetails"></div>
+    <button onclick="closeSuccessModal()">Done</button>
+  </div>
+</div>
+
+<script src="hotel.js"></script>
+</body>
+</html>

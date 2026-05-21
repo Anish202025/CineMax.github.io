@@ -1,0 +1,89 @@
+.page-header {
+  padding: 120px 5% 40px;
+  background: var(--bg2);
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.page-header h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 3rem;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.page-header h1 span { color: var(--red); }
+
+.page-header p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.filters-section {
+  background: var(--bg2);
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #1a1a1a;
+  position: sticky;
+  top: 68px;
+  z-index: 50;
+}
+
+.filters-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: var(--bg3);
+  border: 1px solid #2a2a2a;
+  color: var(--muted);
+  padding: 8px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.filter-btn:hover {
+  border-color: var(--red);
+  color: #fff;
+}
+
+.filter-btn.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.search-input-wrap input {
+  background: var(--bg3);
+  border: 1px solid #2a2a2a;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  width: 250px;
+  transition: border-color 0.3s;
+}
+
+.search-input-wrap input:focus {
+  border-color: var(--red);
+}
+
+.movies-section {
+  padding: 40px 5%;
+  min-height: 60vh;
+}
+
+.nav-links a.active {
+  color: #fff;
+}

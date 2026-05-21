@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineMax - Select Seats</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="seats.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Cine<span>Max</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="movies.html">Movies</a></li>
+      <li><a href="Events.html">Events</a></li>
+      <li><a href="offers.html">Offers</a></li>
+    </ul>
+    <div class="nav-right">
+     <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+     <button class="btn-signup" onclick="window.location.href='login.html'">Sign Up</button>
+    </div>
+  </nav>
+
+  <div class="movie-info-bar">
+    <div class="movie-info-content">
+      <div class="movie-info-left">
+        <span class="movie-emoji">🦸</span>
+        <div>
+          <h2>Thunder Force Rising</h2>
+          <p>Action / Sci-Fi &nbsp;|&nbsp; Hindi &nbsp;|&nbsp; 2h 15min</p>
+        </div>
+      </div>
+      <div class="movie-info-right">
+        <div class="show-details">
+          <div class="show-detail-item">
+            <span class="label">Date</span>
+            <span class="value">Sun, 22 Feb 2026</span>
+          </div>
+          <div class="show-detail-item">
+            <span class="label">Time</span>
+            <span class="value">7:00 PM</span>
+          </div>
+          <div class="show-detail-item">
+            <span class="label">Screen</span>
+            <span class="value">Screen 3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="seats-page">
+
+    <div class="screen-wrap">
+      <div class="screen">SCREEN</div>
+      <div class="screen-glow"></div>
+    </div>
+
+    <div class="seat-map" id="seatMap">
+    </div>
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-box available"></div>
+        <span>Available</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-box selected"></div>
+        <span>Selected</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-box booked"></div>
+        <span>Booked</span>
+      </div>
+    </div>
+
+    <div class="category-info">
+      <div class="cat-item">
+        <span class="cat-label recliner">RECLINER</span>
+        <span class="cat-price">₹500</span>
+      </div>
+      <div class="cat-item">
+        <span class="cat-label premium">PREMIUM</span>
+        <span class="cat-price">₹300</span>
+      </div>
+      <div class="cat-item">
+        <span class="cat-label normal">NORMAL</span>
+        <span class="cat-price">₹180</span>
+      </div>
+    </div>
+
+    <div class="booking-summary" id="bookingSummary">
+      <div class="summary-left">
+        <p class="summary-seats" id="summarySeats">No seats selected</p>
+        <p class="summary-count" id="summaryCount"></p>
+      </div>
+      <div class="summary-right">
+        <span class="total-price" id="totalPrice">₹0</span>
+        <button class="btn-proceed" id="proceedBtn" onclick="window.location.href='checkout.html'" disabled>
+          Proceed to Pay →
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="seats.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineMax - Booking Confirmed!</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="confirmation.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Cine<span>Max</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="movies.html">Movies</a></li>
+      <li><a href="Events.html">Events</a></li>
+      <li><a href="offers.html">Offers</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+      <button class="btn-signup" onclick="window.location.href='login.html'">Sign Up</button>
+    </div>
+  </nav>
+
+  <div class="confirmation-page">
+    <div class="success-box">
+      <div class="checkmark-circle">
+        <div class="checkmark">✓</div>
+      </div>
+      <h1>Booking <span>Confirmed!</span></h1>
+      <p class="success-msg">Your tickets have been booked successfully. Enjoy the movie! 🍿</p>
+    </div>
+    <div class="ticket-card">
+      <div class="ticket-top">
+        <div class="ticket-movie-info">
+          <div class="ticket-emoji">🦸</div>
+          <div>
+            <h2>Thunder Force Rising</h2>
+            <p>Action / Sci-Fi &nbsp;•&nbsp; Hindi &nbsp;•&nbsp; UA</p>
+          </div>
+        </div>
+        <div class="booking-id">
+          <span class="bid-label">Booking ID</span>
+          <span class="bid-value" id="bookingId"></span>
+        </div>
+      </div>
+
+      <div class="ticket-divider">
+        <div class="circle left"></div>
+        <div class="dashed-line"></div>
+        <div class="circle right"></div>
+      </div>
+
+      <div class="ticket-details">
+        <div class="ticket-detail-item">
+          <span class="td-label">📅 Date</span>
+          <span class="td-value">Sun, 22 Feb 2026</span>
+        </div>
+        <div class="ticket-detail-item">
+          <span class="td-label">🕖 Time</span>
+          <span class="td-value">7:00 PM</span>
+        </div>
+        <div class="ticket-detail-item">
+          <span class="td-label">🎭 Screen</span>
+          <span class="td-value">Screen 3</span>
+        </div>
+        <div class="ticket-detail-item">
+          <span class="td-label">💺 Seats</span>
+          <span class="td-value">F3, F4</span>
+        </div>
+        <div class="ticket-detail-item">
+          <span class="td-label">📍 Cinema</span>
+          <span class="td-value">PVR Cinemas, Bhopal</span>
+        </div>
+        <div class="ticket-detail-item">
+          <span class="td-label">💰 Amount</span>
+          <span class="td-value amount">₹390</span>
+        </div>
+      </div>
+      <div class="ticket-divider">
+        <div class="circle left"></div>
+        <div class="dashed-line"></div>
+        <div class="circle right"></div>
+      </div>
+      <div class="ticket-bottom">
+        <div class="barcode">
+          <div class="barcode-lines" id="barcodeLines"></div>
+          <p class="barcode-text" id="barcodeText"></p>
+        </div>
+        <p class="ticket-note">Show this ticket at the cinema entrance</p>
+      </div>
+
+    </div>
+
+    <div class="action-btns">
+      <button class="btn-download" onclick="downloadTicket()">⬇️ Download Ticket</button>
+      <button class="btn-home" onclick="window.location.href='index.html'">🏠 Back to Home</button>
+      <button class="btn-movies" onclick="window.location.href='movies.html'">🎬 Book Another</button>
+    </div>
+    <div class="email-note">
+      <p>📧 E-ticket has been sent to your registered email address</p>
+    </div>
+
+  </div>
+
+  <script src="confirmation.js"></script>
+</body>
+</html>

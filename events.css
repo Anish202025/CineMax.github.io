@@ -1,0 +1,199 @@
+.page-header {
+  padding: 120px 5% 40px;
+  background: var(--bg2);
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.page-header h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 3rem;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.page-header h1 span { color: var(--red); }
+.page-header p { color: var(--muted); font-size: 0.95rem; }
+
+.filters-section {
+  background: var(--bg2);
+  padding: 20px 5%;
+  border-bottom: 1px solid #1a1a1a;
+  position: sticky;
+  top: 68px;
+  z-index: 50;
+}
+
+.filters-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.filter-btn {
+  background: var(--bg3);
+  border: 1px solid #2a2a2a;
+  color: var(--muted);
+  padding: 8px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.filter-btn:hover { border-color: var(--red); color: #fff; }
+.filter-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+.featured-section { padding: 40px 5% 0; }
+
+.featured-event {
+  background: linear-gradient(135deg, #1a0505, #0a0a1a);
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  overflow: hidden;
+  position: relative;
+}
+
+.featured-bg {
+  font-size: 8rem;
+  opacity: 0.15;
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.featured-content { position: relative; z-index: 1; max-width: 600px; }
+
+.featured-badge {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 2px;
+  margin-bottom: 16px;
+}
+
+.featured-content h2 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.featured-content p { color: #bbb; font-size: 1rem; margin-bottom: 16px; line-height: 1.6; }
+
+.featured-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.events-section { padding: 40px 5%; }
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.event-card {
+  background: var(--bg2);
+  border: 1px solid #1a1a1a;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: fadeUp 0.5s ease both;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.event-emoji {
+  font-size: 3.5rem;
+  padding: 30px;
+  text-align: center;
+  background: linear-gradient(135deg, #1a1a2e, #0f0f1a);
+  display: block;
+}
+
+.event-info { padding: 20px; }
+
+.event-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+  margin-bottom: 10px;
+}
+
+.event-tag.concert  { background: rgba(229,9,20,0.2); color: #ff6b6b; }
+.event-tag.comedy   { background: rgba(245,197,24,0.2); color: var(--gold); }
+.event-tag.sports   { background: rgba(0,200,100,0.2); color: #00c864; }
+.event-tag.theatre  { background: rgba(100,100,255,0.2); color: #8888ff; }
+.event-tag.kids     { background: rgba(255,150,0,0.2); color: #ff9600; }
+
+.event-info h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.event-desc {
+  color: var(--muted);
+  font-size: 0.83rem;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.event-meta {
+  display: flex;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.event-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #1a1a1a;
+  padding-top: 14px;
+}
+
+.event-price {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--red);
+}
+
+.btn-book-event {
+  background: var(--red);
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-book-event:hover { background: var(--red-dark); }
+
+.nav-links a.active { color: #fff; }

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineMax - Movies</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="movies.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Cine<span>Max</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="movies.html" class="active">Movies</a></li>
+      <li><a href="Events.html">Events</a></li>
+      <li><a href="offers.html">Offers</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+      <button class="btn-signup" onclick="window.location.href='login.html'">Sign Up</button>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h1>All <span>Movies</span></h1>
+    <p>Browse and book tickets for latest movies</p>
+  </div>
+
+  <div class="filters-section">
+    <div class="filters-bar">
+      <button class="filter-btn active" onclick="filterMovies('all', this)">All</button>
+<button class="filter-btn" onclick="filterMovies('action', this)">Action</button>
+<button class="filter-btn" onclick="filterMovies('comedy', this)">Comedy</button>
+<button class="filter-btn" onclick="filterMovies('drama', this)">Drama</button>
+<button class="filter-btn" onclick="filterMovies('horror', this)">Horror</button>
+<button class="filter-btn" onclick="filterMovies('romance', this)">Romance</button>
+<button class="filter-btn" onclick="filterMovies('scifi', this)">Sci-Fi</button>
+    </div>
+    <div class="search-input-wrap">
+      <input type="text" id="searchInput" placeholder="Search movies..." oninput="searchMovies()" />
+    </div>
+  </div>
+
+  <section class="movies-section">
+    <div class="movies-grid" id="moviesGrid">
+
+      <div class="movie-card" data-genre="action">
+        <div class="movie-poster-placeholder">🦸</div>
+        <div class="movie-info">
+          <div class="movie-title">Thunder Force Rising</div>
+          <div class="movie-meta">
+            <span class="movie-genre">Action / Sci-Fi</span>
+            <span class="movie-rating">⭐ 8.4</span>
+          </div>
+          <div><span class="movie-lang">Hindi</span><span class="movie-lang">English</span></div>
+          <button class="btn-book" onclick="bookMovie('Thunder Force Rising','Action / Sci-Fi','🦸','Hindi')">Book Tickets</button>
+        </div>
+      </div>
+
+      <div class="movie-card" data-genre="horror">
+        <div class="movie-poster-placeholder">👻</div>
+        <div class="movie-info">
+          <div class="movie-title">Shadow Realm</div>
+          <div class="movie-meta">
+            <span class="movie-genre">Horror / Thriller</span>
+            <span class="movie-rating">⭐ 7.9</span>
+          </div>
+          <div><span class="movie-lang">Hindi</span></div>
+          <button class="btn-book" onclick="bookMovie('Shadow Realm','Horror / Thriller','👻','Hindi')">Book Tickets</button>
+        </div>
+      </div>
+
+      <div class="movie-card" data-genre="romance">
+        <div class="movie-poster-placeholder">❤️</div>
+        <div class="movie-info">
+          <div class="movie-title">Dil Ki Baat</div>
+          <div class="movie-meta">
+            <span class="movie-genre">Romance / Drama</span>
+            <span class="movie-rating">⭐ 8.1</span>
+          </div>
+          <div><span class="movie-lang">Hindi</span></div>
+          <button class="btn-book" onclick="bookMovie('Dil Ki Baat','Romance / Drama','❤️','Hindi')">Book Tickets</button>
+        </div>
+      </div>
+
+      <div class="movie-card" data-genre="scifi">
+        <div class="movie-poster-placeholder">🚀</div>
+        <div class="movie-info">
+          <div class="movie-title">Galactic Odyssey</div>
+          <div class="movie-meta">
+            <span class="movie-genre">Sci-Fi / Adventure</span>
+            <span class="movie-rating">⭐ 9.0</span>
+          </div>
+          <div><span class="movie-lang">English</span><span class="movie-lang">Hindi</span></div>
+          <button class="btn-book" onclick="bookMovie('Galactic Odyssey','Sci-Fi / Adventure','🚀','English')">Book Tickets</button>
+        </div>
+      </div>
+
+      <div class="movie-card" data-genre="action">
+        <div class="movie-poster-placeholder">🥷</div>
+        <div class="movie-info">
+          <div class="movie-title">Kala Aatank</div>
+          <div class="movie-meta">
+            <span class="movie-genre">Action / Crime</span>
+            <span class="movie-rating">⭐ 7.6</span>
+          </div>
+          <div><span class="movie-lang">Hindi</span></div>
+          <button class="btn-book" onclick="bookMovie('Kala Aatank','Action / Crime','🥷','Hindi')">Book Tickets</button>
+        </div>
+      </div>
+
+      <div class="movie-card" data-genre="comedy">
+        <div class="movie-poster-placeholder">😂</div>
+        <div class="movie-info">
+          <div class="movie-title">Paagal Dost</div>
+          <div class="movie-meta">
+            <span class="movie-genre">Comedy / Family</span>
+            <span class="movie-rating">⭐ 7.2</span>
+          </div>
+          <div><span class="movie-lang">Hindi</span></div>
+          <button class="btn-book" onclick="bookMovie('Paagal Dost','Comedy / Family','😂','Hindi')">Book Tickets</button>
+        </div>
+      </div>
+
+      <div class="movie-card" data-genre="drama">
+        <div class="movie-poster-placeholder">🎭</div>
+        <div class="movie-info">
+          <div class="movie-title">Zindagi Ek Safar</div>
+          <div class="movie-meta">
+            <span class="movie-genre">Drama</span>
+            <span class="movie-rating">⭐ 8.8</span>
+          </div>
+          <div><span class="movie-lang">Hindi</span></div>
+          <button class="btn-book" onclick="bookMovie('Zindagi Ek Safar','Drama','🎭','Hindi')">Book Tickets</button>
+        </div>
+      </div>
+
+      <div class="movie-card" data-genre="action">
+        <div class="movie-poster-placeholder">🐉</div>
+        <div class="movie-info">
+          <div class="movie-title">Dragon's Last Stand</div>
+          <div class="movie-meta">
+            <span class="movie-genre">Fantasy / Action</span>
+            <span class="movie-rating">⭐ 8.3</span>
+          </div>
+          <div><span class="movie-lang">English</span></div>
+          <button class="btn-book" onclick="bookMovie('Dragons Last Stand','Fantasy / Action','🐉','English')">Book Tickets</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="noResults" style="display:none; text-align:center; padding: 60px; color: var(--muted);">
+      <div style="font-size: 3rem; margin-bottom: 16px;">🎬</div>
+      <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Koi movie nahi mili</h3>
+      <p>Doosra genre ya naam try karo</p>
+    </div>
+
+  </section>
+
+  <script src="movies.js"></script>
+</body>
+</html>

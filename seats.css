@@ -1,0 +1,335 @@
+.movie-info-bar {
+  background: var(--bg2);
+  border-bottom: 1px solid #222;
+  padding: 16px 5%;
+  margin-top: 68px;
+}
+
+.movie-info-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.movie-info-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.movie-emoji {
+  font-size: 2.5rem;
+  background: var(--bg3);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.movie-info-left h2 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.movie-info-left p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.show-details {
+  display: flex;
+  gap: 24px;
+}
+
+.show-detail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.show-detail-item .label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.show-detail-item .value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.seats-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 5% 120px;
+}
+
+.screen-wrap {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.screen {
+  background: linear-gradient(to bottom, #fff, #aaa);
+  color: #000;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 6px;
+  padding: 8px 60px;
+  border-radius: 4px 4px 0 0;
+  display: inline-block;
+  clip-path: polygon(5% 0%, 95% 0%, 100% 100%, 0% 100%);
+}
+
+.screen-glow {
+  height: 12px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.15), transparent);
+  margin: 0 auto;
+  width: 80%;
+  border-radius: 0 0 50% 50%;
+}
+
+.seat-map {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.row-label {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.seats-in-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.seat {
+  width: 32px;
+  height: 28px;
+  border-radius: 4px 4px 2px 2px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.65rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.seat.available {
+  background: var(--bg3);
+  border: 1px solid #333;
+  color: var(--muted);
+}
+
+.seat.available:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.seat.selected {
+  background: var(--red);
+  border: 1px solid var(--red);
+  color: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(229,9,20,0.4);
+}
+
+.seat.booked {
+  background: #2a2a2a;
+  border: 1px solid #2a2a2a;
+  color: #444;
+  cursor: not-allowed;
+}
+
+.seat.recliner-seat.available {
+  background: #1a1a2e;
+  border-color: #3a3a6e;
+  color: #8888cc;
+}
+
+.seat.recliner-seat.available:hover {
+  background: #6a11cb;
+  border-color: #6a11cb;
+  color: #fff;
+}
+
+.seat.recliner-seat.selected {
+  background: #6a11cb;
+  border-color: #6a11cb;
+}
+
+.seat.premium-seat.available {
+  background: #1a1208;
+  border-color: #5a4008;
+  color: #c8a040;
+}
+
+.seat.premium-seat.available:hover {
+  background: #c8a040;
+  border-color: #c8a040;
+  color: #000;
+}
+
+.seat.premium-seat.selected {
+  background: #c8a040;
+  border-color: #c8a040;
+  color: #000;
+}
+
+.aisle {
+  width: 20px;
+  flex-shrink: 0;
+}
+
+.row-category {
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 0 2px;
+  border-top: 1px solid #1a1a1a;
+  margin-top: 4px;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.legend-box {
+  width: 24px;
+  height: 20px;
+  border-radius: 3px;
+}
+
+.legend-box.available { background: var(--bg3); border: 1px solid #333; }
+.legend-box.selected  { background: var(--red); border: 1px solid var(--red); }
+.legend-box.booked    { background: #2a2a2a; border: 1px solid #2a2a2a; }
+
+.category-info {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.cat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cat-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 3px;
+}
+
+.cat-label.recliner { background: #6a11cb; color: #fff; }
+.cat-label.premium  { background: #c8a040; color: #000; }
+.cat-label.normal   { background: #333; color: #aaa; }
+
+.cat-price {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.booking-summary {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--bg2);
+  border-top: 1px solid #2a2a2a;
+  padding: 16px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  z-index: 200;
+}
+
+.summary-seats {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.summary-count {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.total-price {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 2rem;
+  color: var(--red);
+  letter-spacing: 1px;
+  margin-right: 16px;
+}
+
+.summary-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-proceed {
+  background: var(--red);
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 4px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.btn-proceed:hover:not(:disabled) {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+}
+
+.btn-proceed:disabled {
+  background: #333;
+  color: #555;
+  cursor: not-allowed;
+}

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineMax - Offers</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="offers.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Cine<span>Max</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="movies.html">Movies</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="offers.html" class="active">Offers</a></li>
+    </ul>
+     <div class="nav-right">
+      <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+      <button class="btn-signup" onclick="window.location.href='login.html'">Sign Up</button>
+    </div>
+  </nav>
+
+  <div class="offers-page-header">
+    <h1>Hot <span>Offers</span> 🔥</h1>
+    <p>Exclusive deals, discounts and cashbacks - save more on every booking!</p>
+  </div>
+
+  <div class="filters-section">
+    <div class="filters-bar">
+      <button class="filter-btn active" onclick="filterOffers('all', this)">All Offers</button>
+      <button class="filter-btn" onclick="filterOffers('bank', this)">🏦 Bank Offers</button>
+      <button class="filter-btn" onclick="filterOffers('upi', this)">📱 UPI Offers</button>
+      <button class="filter-btn" onclick="filterOffers('member', this)">⭐ Member</button>
+      <button class="filter-btn" onclick="filterOffers('special', this)">🎉 Special</button>
+    </div>
+  </div>
+
+  <section class="offers-main-section">
+
+    <div class="big-offer-banner">
+      <div class="big-offer-content">
+        <span class="big-offer-badge">🔥 LIMITED TIME</span>
+        <h2>Flat 50% OFF</h2>
+        <p>On your first booking with CineMax! Use code <strong>WELCOME50</strong></p>
+        <div class="big-offer-code">WELCOME50</div>
+        <button class="btn-primary" onclick="copyCode('WELCOME50')">📋 Copy Code</button>
+      </div>
+      <div class="big-offer-emoji">🎬</div>
+    </div>
+
+    <div class="offers-full-grid" id="offersGrid">
+
+      <div class="offer-full-card" data-type="bank">
+        <div class="ofc-left red-grad">
+          <span class="ofc-emoji">💳</span>
+          <span class="ofc-discount">50% OFF</span>
+        </div>
+        <div class="ofc-right">
+          <span class="ofc-tag bank">Bank Offer</span>
+          <h3>SBI Card Offer</h3>
+          <p>Get flat 50% off up to ₹150 on bookings with SBI debit or credit card.</p>
+          <div class="ofc-code-row">
+            <span class="ofc-code">SBI50</span>
+            <button class="btn-copy" onclick="copyCode('SBI50')">Copy</button>
+          </div>
+          <p class="ofc-validity">Valid till: 31 Mar 2026</p>
+        </div>
+      </div>
+
+      <div class="offer-full-card" data-type="bank">
+        <div class="ofc-left blue-grad">
+          <span class="ofc-emoji">🏦</span>
+          <span class="ofc-discount">30% OFF</span>
+        </div>
+        <div class="ofc-right">
+          <span class="ofc-tag bank">Bank Offer</span>
+          <h3>HDFC Bank Cashback</h3>
+          <p>Get 30% cashback up to ₹200 on HDFC credit card transactions.</p>
+          <div class="ofc-code-row">
+            <span class="ofc-code">HDFC30</span>
+            <button class="btn-copy" onclick="copyCode('HDFC30')">Copy</button>
+          </div>
+          <p class="ofc-validity">Valid till: 28 Feb 2026</p>
+        </div>
+      </div>
+
+      <div class="offer-full-card" data-type="upi">
+        <div class="ofc-left green-grad">
+          <span class="ofc-emoji">📱</span>
+          <span class="ofc-discount">₹100 OFF</span>
+        </div>
+        <div class="ofc-right">
+          <span class="ofc-tag upi">UPI Offer</span>
+          <h3>GPay Cashback</h3>
+          <p>Pay via Google Pay and get ₹100 instant cashback on bookings above ₹300.</p>
+          <div class="ofc-code-row">
+            <span class="ofc-code">GPAY100</span>
+            <button class="btn-copy" onclick="copyCode('GPAY100')">Copy</button>
+          </div>
+          <p class="ofc-validity">Valid till: 15 Mar 2026</p>
+        </div>
+      </div>
+
+      <div class="offer-full-card" data-type="upi">
+        <div class="ofc-left purple-grad">
+          <span class="ofc-emoji">💜</span>
+          <span class="ofc-discount">₹75 OFF</span>
+        </div>
+        <div class="ofc-right">
+          <span class="ofc-tag upi">UPI Offer</span>
+          <h3>PhonePe Discount</h3>
+          <p>Get ₹75 off on PhonePe UPI payments on your next booking.</p>
+          <div class="ofc-code-row">
+            <span class="ofc-code">PHONEPE75</span>
+            <button class="btn-copy" onclick="copyCode('PHONEPE75')">Copy</button>
+          </div>
+          <p class="ofc-validity">Valid till: 20 Mar 2026</p>
+        </div>
+      </div>
+
+      <div class="offer-full-card" data-type="special">
+        <div class="ofc-left gold-grad">
+          <span class="ofc-emoji">👫</span>
+          <span class="ofc-discount">BUY 1 GET 1</span>
+        </div>
+        <div class="ofc-right">
+          <span class="ofc-tag special">Special</span>
+          <h3>Wednesday Couple Deal</h3>
+          <p>Every Wednesday - Buy 1 ticket and get 1 absolutely FREE! Perfect date night.</p>
+          <div class="ofc-code-row">
+            <span class="ofc-code">WED2FOR1</span>
+            <button class="btn-copy" onclick="copyCode('WED2FOR1')">Copy</button>
+          </div>
+          <p class="ofc-validity">Every Wednesday only</p>
+        </div>
+      </div>
+
+      <div class="offer-full-card" data-type="member">
+        <div class="ofc-left red-grad">
+          <span class="ofc-emoji">⭐</span>
+          <span class="ofc-discount">PLUS</span>
+        </div>
+        <div class="ofc-right">
+          <span class="ofc-tag member">Member Perk</span>
+          <h3>CineMax Plus Benefits</h3>
+          <p>Premium members get early access, free upgrades & exclusive snack combos on every booking.</p>
+          <div class="ofc-code-row">
+            <span class="ofc-code">CINEPLUS</span>
+            <button class="btn-copy" onclick="copyCode('CINEPLUS')">Copy</button>
+          </div>
+          <p class="ofc-validity">For Plus members only</p>
+        </div>
+      </div>
+
+      <div class="offer-full-card" data-type="special">
+        <div class="ofc-left blue-grad">
+          <span class="ofc-emoji">🎂</span>
+          <span class="ofc-discount">FREE</span>
+        </div>
+        <div class="ofc-right">
+          <span class="ofc-tag special">Special</span>
+          <h3>Birthday Special</h3>
+          <p>It's your birthday? Get 1 free ticket on your birthday! Show your ID at the counter.</p>
+          <div class="ofc-code-row">
+            <span class="ofc-code">BDAY2026</span>
+            <button class="btn-copy" onclick="copyCode('BDAY2026')">Copy</button>
+          </div>
+          <p class="ofc-validity">Valid on your birthday only</p>
+        </div>
+      </div>
+
+      <div class="offer-full-card" data-type="member">
+        <div class="ofc-left purple-grad">
+          <span class="ofc-emoji">🎓</span>
+          <span class="ofc-discount">25% OFF</span>
+        </div>
+        <div class="ofc-right">
+          <span class="ofc-tag member">Member Perk</span>
+          <h3>Student Discount</h3>
+          <p>Students get flat 25% off on all weekday shows. Show valid student ID at booking.</p>
+          <div class="ofc-code-row">
+            <span class="ofc-code">STUDENT25</span>
+            <button class="btn-copy" onclick="copyCode('STUDENT25')">Copy</button>
+          </div>
+          <p class="ofc-validity">Mon-Thu only • Valid ID required</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="noResults" style="display:none; text-align:center; padding: 60px; color: var(--muted);">
+      <div style="font-size: 3rem; margin-bottom: 16px;">🎁</div>
+      <h3>Is category mein koi offer nahi hai abhi</h3>
+      <p>Doosra category try karo!</p>
+    </div>
+
+  </section>
+
+  <div class="toast" id="toast">✅ Code copied!</div>
+
+  <script src="offers.js"></script>
+</body>
+</html>

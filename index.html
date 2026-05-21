@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineMax - Movies, Food & Hotels</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #e50914;
+      --primary2: #f5a623;
+      --bg1: #0a0a0f;
+      --bg2: #12121a;
+      --bg3: #1a1a26;
+      --card: #1e1e2e;
+      --border: rgba(255,255,255,0.08);
+      --text: #f0f0f5;
+      --muted: #8888aa;
+      --green: #22c55e;
+      --blue: #3b82f6;
+      --gold: #f59e0b;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg1);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    .main-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 64px;
+      background: rgba(10,10,15,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700; color: var(--text);
+      text-decoration: none; letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--primary); }
+
+    .nav-tabs {
+      display: flex; gap: 4px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px; padding: 4px;
+    }
+    .nav-tab {
+      padding: 6px 18px; border-radius: 8px;
+      border: none; background: transparent;
+      color: var(--muted); font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 500; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-tab:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+    .nav-tab.active { background: var(--primary); color: #fff; }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .btn-login-nav {
+      padding: 7px 18px; border-radius: 8px;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--text); font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-login-nav:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-signup-nav {
+      padding: 7px 18px; border-radius: 8px;
+      border: none; background: var(--primary);
+      color: #fff; font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-signup-nav:hover { background: #c40812; }
+
+    /* ── PAGES ── */
+    .page { display: none; padding-top: 64px; }
+    .page.active { display: block; }
+
+    /* ─────────────────────────────────────
+       MOVIES PAGE
+    ───────────────────────────────────── */
+    .hero {
+      position: relative; min-height: 90vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(229,9,20,0.18) 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 80% at 20% 80%, rgba(245,166,35,0.10) 0%, transparent 70%),
+                  var(--bg1);
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 640px; padding: 0 3rem;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(229,9,20,0.15); color: var(--primary);
+      border: 1px solid rgba(229,9,20,0.3);
+      padding: 6px 14px; border-radius: 20px;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 1.5rem;
+    }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.1; margin-bottom: 1rem; font-weight: 700;
+    }
+    .hero-content h1 span { color: var(--primary); }
+    .hero-content p { color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 2rem; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 12px 28px; border-radius: 10px; border: none;
+      background: var(--primary); color: #fff;
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-primary:hover { background: #c40812; transform: translateY(-2px); }
+    .btn-outline {
+      padding: 12px 28px; border-radius: 10px;
+      border: 1px solid var(--border); background: transparent; color: var(--text);
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    .search-section {
+      padding: 1.5rem 2rem; background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+    }
+    .search-bar {
+      max-width: 900px; margin: 0 auto;
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .search-bar input, .search-bar select {
+      flex: 1; min-width: 160px;
+      padding: 10px 14px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg3);
+      color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    }
+    .search-bar button {
+      padding: 10px 24px; border-radius: 8px; border: none;
+      background: var(--primary); color: #fff;
+      font-family: 'DM Sans', sans-serif; font-weight: 600; cursor: pointer;
+    }
+
+    section { padding: 3rem 2rem; }
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; }
+    .section-title span { color: var(--primary); }
+    .see-all { color: var(--primary); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+
+    .movies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem;
+    }
+    .movie-card {
+      background: var(--card); border-radius: 14px;
+      overflow: hidden; border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .movie-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+    .movie-poster-placeholder {
+      height: 200px; background: var(--bg3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+    .movie-info { padding: 1rem; }
+    .movie-title { font-weight: 600; margin-bottom: 0.5rem; font-size: 0.95rem; }
+    .movie-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .movie-genre { font-size: 0.75rem; color: var(--muted); }
+    .movie-rating { font-size: 0.8rem; color: var(--gold); font-weight: 600; }
+    .movie-lang {
+      display: inline-block; font-size: 0.7rem;
+      background: var(--bg3); border: 1px solid var(--border);
+      padding: 2px 8px; border-radius: 20px; margin-right: 4px; margin-bottom: 8px;
+      color: var(--muted);
+    }
+    .btn-book {
+      width: 100%; padding: 8px; border-radius: 8px; border: none;
+      background: var(--primary); color: #fff;
+      font-family: 'DM Sans', sans-serif; font-weight: 600; cursor: pointer; font-size: 0.85rem;
+    }
+    .btn-remind {
+      width: 100%; padding: 8px; border-radius: 8px;
+      border: 1px solid var(--primary); background: transparent; color: var(--primary);
+      font-family: 'DM Sans', sans-serif; font-weight: 600; cursor: pointer; font-size: 0.85rem;
+    }
+
+    .offers-section { background: var(--bg2); }
+    .offers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .offer-card { padding: 1.5rem; border-radius: 14px; border: 1px solid var(--border); }
+    .offer-card.red { background: linear-gradient(135deg, rgba(229,9,20,0.15), rgba(229,9,20,0.05)); border-color: rgba(229,9,20,0.2); }
+    .offer-card.blue { background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(59,130,246,0.05)); border-color: rgba(59,130,246,0.2); }
+    .offer-card.purple { background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(139,92,246,0.05)); border-color: rgba(139,92,246,0.2); }
+    .offer-badge { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .offer-card h3 { font-size: 1.1rem; margin: 0.4rem 0; font-weight: 700; }
+    .offer-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+    .stats-section { background: var(--bg3); padding: 3rem 2rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+    .stat { text-align: center; }
+    .stat h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--primary); font-weight: 700; }
+    .stat p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+
+    /* ─────────────────────────────────────
+       FOOD PAGE
+    ───────────────────────────────────── */
+    .food-hero {
+      min-height: 50vh; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse 80% 80% at 50% 0%, rgba(245,166,35,0.18) 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 50% at 80% 100%, rgba(229,9,20,0.10) 0%, transparent 70%),
+                  var(--bg1);
+      text-align: center; padding: 5rem 2rem 3rem;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(245,166,35,0.15); color: var(--primary2);
+      border: 1px solid rgba(245,166,35,0.3);
+      padding: 6px 14px; border-radius: 20px;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 1.2rem;
+    }
+    .food-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.2;
+      font-weight: 700; margin-bottom: 0.8rem;
+    }
+    .food-hero h1 span { color: var(--primary2); }
+    .food-hero .hero-sub { color: var(--muted); margin-bottom: 1.5rem; }
+    .food-search-box {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 16px;
+      max-width: 500px; margin: 0 auto;
+    }
+    .food-search-box input {
+      flex: 1; background: transparent; border: none;
+      color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; outline: none;
+    }
+    .food-search-box i { color: var(--muted); }
+
+    .filter-bar {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 2rem; background: var(--bg2);
+      border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .veg-toggle { display: flex; align-items: center; gap: 10px; }
+    .toggle-label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.9rem; }
+    .toggle-label input { display: none; }
+    .toggle-track {
+      width: 40px; height: 22px; background: var(--bg3);
+      border-radius: 11px; border: 1px solid var(--border);
+      position: relative; transition: background 0.2s;
+    }
+    .toggle-label input:checked + .toggle-track { background: var(--green); }
+    .toggle-thumb {
+      position: absolute; top: 2px; left: 2px;
+      width: 16px; height: 16px; border-radius: 50%; background: #fff;
+      transition: transform 0.2s;
+    }
+    .toggle-label input:checked + .toggle-track .toggle-thumb { transform: translateX(18px); }
+    .sort-select select {
+      padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg3);
+      color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    }
+
+    .categories-section { padding: 1.5rem 2rem; border-bottom: 1px solid var(--border); }
+    .categories-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-chip {
+      padding: 7px 16px; border-radius: 20px;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--muted); font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+    }
+    .cat-chip:hover { border-color: var(--primary2); color: var(--primary2); }
+    .cat-chip.active { background: var(--primary2); color: #000; border-color: var(--primary2); font-weight: 600; }
+
+    .menu-section { padding: 2rem; }
+    .item-count { font-size: 0.85rem; color: var(--muted); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem; margin-top: 1.2rem;
+    }
+    .food-card {
+      background: var(--card); border-radius: 14px;
+      overflow: hidden; border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .food-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+    .food-img {
+      height: 160px; background: var(--bg3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; position: relative;
+    }
+    .veg-dot {
+      position: absolute; top: 10px; right: 10px;
+      width: 18px; height: 18px; border-radius: 4px;
+      border: 2px solid;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .veg-dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; }
+    .veg-dot.veg { border-color: var(--green); }
+    .veg-dot.veg::after { background: var(--green); }
+    .veg-dot.nonveg { border-color: var(--primary); }
+    .veg-dot.nonveg::after { background: var(--primary); }
+    .food-info { padding: 1rem; }
+    .food-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .food-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.4; margin-bottom: 0.8rem; }
+    .food-bottom { display: flex; align-items: center; justify-content: space-between; }
+    .food-price { font-weight: 700; font-size: 1.05rem; color: var(--primary2); }
+    .food-rating { font-size: 0.8rem; color: var(--gold); }
+    .add-btn {
+      padding: 7px 18px; border-radius: 8px; border: none;
+      background: var(--primary2); color: #000;
+      font-family: 'DM Sans', sans-serif; font-weight: 700;
+      font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+      margin-top: 0.8rem; width: 100%;
+    }
+    .add-btn:hover { background: #e09515; }
+
+    .cart-fab {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 800;
+      background: var(--primary2); color: #000;
+      border: none; border-radius: 50px;
+      padding: 14px 24px; font-family: 'DM Sans', sans-serif;
+      font-weight: 700; font-size: 0.95rem; cursor: pointer;
+      box-shadow: 0 8px 30px rgba(245,166,35,0.4);
+      transition: all 0.2s; display: none; align-items: center; gap: 8px;
+    }
+    .cart-fab.visible { display: flex; }
+    .cart-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(245,166,35,0.5); }
+
+    /* Cart Panel */
+    .cart-panel {
+      position: fixed; right: -400px; top: 0; bottom: 0; width: 380px; z-index: 1100;
+      background: var(--bg2); border-left: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      transition: right 0.3s ease;
+      overflow: hidden;
+    }
+    .cart-panel.open { right: 0; }
+    .cart-overlay {
+      position: fixed; inset: 0; z-index: 1050;
+      background: rgba(0,0,0,0.6); display: none;
+    }
+    .cart-overlay.show { display: block; }
+    .cart-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border);
+    }
+    .cart-header h3 { font-size: 1.1rem; font-weight: 700; }
+    .cart-header button { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; }
+    .cart-body { flex: 1; overflow-y: auto; padding: 1rem 1.5rem; }
+    .cart-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.8rem 0; border-bottom: 1px solid var(--border);
+    }
+    .cart-item-info .ci-name { font-weight: 600; font-size: 0.9rem; }
+    .cart-item-info .ci-price { color: var(--primary2); font-size: 0.85rem; font-weight: 600; }
+    .qty-control { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--bg3); color: var(--text); cursor: pointer; font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cart-footer { padding: 1rem 1.5rem; border-top: 1px solid var(--border); }
+    .offer-row { display: flex; gap: 8px; margin-bottom: 1rem; }
+    .offer-row input {
+      flex: 1; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg3);
+      color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    }
+    .offer-row button {
+      padding: 8px 16px; border-radius: 8px; border: none;
+      background: var(--primary); color: #fff; font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; cursor: pointer;
+    }
+    .cart-total { display: flex; justify-content: space-between; margin-bottom: 1rem; font-weight: 700; font-size: 1.05rem; }
+    .checkout-btn {
+      width: 100%; padding: 12px; border-radius: 10px; border: none;
+      background: var(--primary2); color: #000;
+      font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    }
+    .empty-cart { text-align: center; color: var(--muted); padding: 3rem 0; }
+    .empty-cart .ec-emoji { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+
+    /* ─────────────────────────────────────
+       HOTEL PAGE
+    ───────────────────────────────────── */
+    .hotel-hero {
+      min-height: 55vh; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59,130,246,0.18) 0%, transparent 70%),
+                  var(--bg1);
+      padding: 5rem 2rem 3rem; text-align: center;
+    }
+    .hotel-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.2;
+      font-weight: 700; margin-bottom: 1.5rem;
+    }
+    .hotel-hero h1 span { color: var(--blue); }
+    .hotel-tag {
+      display: inline-block;
+      background: rgba(59,130,246,0.15); color: var(--blue);
+      border: 1px solid rgba(59,130,246,0.3);
+      padding: 6px 14px; border-radius: 20px;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 1.2rem;
+    }
+    .hotel-search-form {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: center; max-width: 900px; margin: 0 auto;
+    }
+    .hotel-search-form .form-group {
+      display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 160px;
+    }
+    .hotel-search-form label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+    .hotel-search-form input, .hotel-search-form select {
+      padding: 10px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    }
+    .hotel-search-btn {
+      padding: 10px 24px; border-radius: 8px; border: none;
+      background: var(--blue); color: #fff;
+      font-family: 'DM Sans', sans-serif; font-weight: 700; cursor: pointer;
+      align-self: flex-end;
+    }
+
+    .star-filter-bar {
+      display: flex; align-items: center; gap: 10px;
+      padding: 1rem 2rem; background: var(--bg2);
+      border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .filter-label { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+    .star-btn {
+      padding: 6px 14px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--muted); font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem; cursor: pointer; transition: all 0.2s;
+    }
+    .star-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .star-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .hotels-section { padding: 2rem; }
+    .hotels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.2rem; margin-top: 1.2rem;
+    }
+    .hotel-card {
+      background: var(--card); border-radius: 14px;
+      overflow: hidden; border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .hotel-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+    .hotel-img {
+      height: 180px; background: var(--bg3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; position: relative;
+    }
+    .hotel-stars { position: absolute; bottom: 10px; left: 10px; font-size: 0.8rem; }
+    .hotel-badge {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+      padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; color: var(--gold); font-weight: 600;
+    }
+    .hotel-info { padding: 1rem; }
+    .hotel-name { font-weight: 700; font-size: 1rem; margin-bottom: 0.3rem; }
+    .hotel-loc { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .hotel-amenities { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .amenity-tag {
+      padding: 2px 8px; border-radius: 20px;
+      border: 1px solid var(--border); font-size: 0.72rem; color: var(--muted);
+    }
+    .hotel-bottom { display: flex; align-items: center; justify-content: space-between; }
+    .hotel-price { font-weight: 700; color: var(--blue); font-size: 1.05rem; }
+    .hotel-price span { font-size: 0.75rem; color: var(--muted); font-weight: 400; }
+    .hotel-rating { font-size: 0.82rem; color: var(--gold); font-weight: 600; }
+    .book-hotel-btn {
+      width: 100%; padding: 9px; border-radius: 8px; border: none;
+      background: var(--blue); color: #fff;
+      font-family: 'DM Sans', sans-serif; font-weight: 700; cursor: pointer;
+      font-size: 0.85rem; margin-top: 0.8rem; transition: all 0.2s;
+    }
+    .book-hotel-btn:hover { background: #2563eb; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,0.75); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .modal-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 18px; padding: 2rem; max-width: 480px; width: 100%;
+      text-align: center; position: relative;
+    }
+    .modal-card h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.5rem; }
+    .modal-card p { color: var(--muted); margin-bottom: 0.5rem; font-size: 0.9rem; }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem;
+    }
+    .success-icon { font-size: 3rem; margin-bottom: 0.8rem; }
+    .modal-card button.ok-btn {
+      padding: 10px 28px; border-radius: 8px; border: none;
+      background: var(--primary); color: #fff;
+      font-family: 'DM Sans', sans-serif; font-weight: 700; cursor: pointer; margin-top: 1rem;
+    }
+
+    /* Hotel booking modal fields */
+    .booking-field { margin: 0.8rem 0; text-align: left; }
+    .booking-field label { font-size: 0.82rem; color: var(--muted); display: block; margin-bottom: 4px; }
+    .booking-field input, .booking-field select, .booking-field textarea {
+      width: 100%; padding: 9px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg3);
+      color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    }
+    .booking-summary {
+      background: var(--bg3); border-radius: 10px; padding: 1rem;
+      margin: 1rem 0; text-align: left;
+    }
+    .bs-row { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px; }
+    .bs-row.total { font-weight: 700; font-size: 1rem; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 4px; }
+    .confirm-btn {
+      width: 100%; padding: 12px; border-radius: 10px; border: none;
+      background: var(--blue); color: #fff;
+      font-family: 'DM Sans', sans-serif; font-weight: 700; cursor: pointer; font-size: 0.95rem;
+    }
+
+    /* ── FOOTER ── */
+    footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 3rem 2rem 1.5rem; }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem; max-width: 1100px; margin: 0 auto 2rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700;
+      margin-bottom: 0.8rem; display: block;
+    }
+    .footer-logo span { color: var(--primary); }
+    .footer-about { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+    .footer-col h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.8rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.4rem; }
+    .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--primary); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--border); padding-top: 1.5rem;
+      color: var(--muted); font-size: 0.82rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .empty-state { text-align: center; color: var(--muted); padding: 4rem 0; font-size: 1.1rem; }
+    .empty-state span { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+
+    @media(max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero-content { padding: 0 1.5rem; }
+      .cart-panel { width: 100%; right: -100%; }
+      .nav-tabs { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ MAIN NAV ══ -->
+  <nav class="main-nav">
+    <a class="nav-logo" href="index.html">Cine<span>Max</span></a>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchPage('movies', this)">🎬 Movies</button>
+      <button class="nav-tab" onclick="switchPage('food', this)">🍽️ Food</button>
+      <button class="nav-tab" onclick="switchPage('hotels', this)">🏨 Hotels</button>
+      <button class="nav-tab" onclick="window.location.href='events.html'">🎭 Events</button>
+      <button class="nav-tab" onclick="window.location.href='offers.html'">🏷️ Offers</button>
+    </div>
+    <div class="nav-right">
+      <button class="btn-login-nav" onclick="window.location.href='login.html'">Login</button>
+      <button class="btn-signup-nav" onclick="window.location.href='login.html'">Sign Up</button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════
+       PAGE: MOVIES
+  ══════════════════════════════════════ -->
+  <div class="page active" id="page-movies">
+
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <span class="hero-badge">🎬 Now Showing</span>
+        <h1>Your Perfect<br><span>Cinema</span><br>Experience</h1>
+        <p>Book tickets for the latest blockbusters, choose your seats, and enjoy the magic of cinema.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="window.location.href='movies.html'">🎟️ Book Now</button>
+          <button class="btn-outline" onclick="window.location.href='login.html'">👤 Login / Sign Up</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="search-section">
+      <div class="search-bar">
+        <input type="text" placeholder="🔍 Search movies, events..."/>
+        <select>
+          <option>📍 Select City</option>
+          <option>Mumbai</option><option>Delhi</option><option>Bangalore</option>
+          <option>Hyderabad</option><option>Bhopal</option><option>Pune</option>
+          <option>Haridwar</option><option>Roorkee</option>
+        </select>
+        <select>
+          <option>🎭 All Genres</option>
+          <option>Action</option><option>Comedy</option><option>Drama</option>
+          <option>Thriller</option><option>Horror</option><option>Romance</option>
+        </select>
+        <button onclick="window.location.href='movies.html'">Search</button>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">Now <span>Showing</span></h2>
+        <a href="movies.html" class="see-all">See All →</a>
+      </div>
+      <div class="movies-grid" id="homeMoviesGrid">
+        <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);">Loading movies...</div>
+      </div>
+    </section>
+
+    <section style="background: var(--bg2);">
+      <div class="section-header">
+        <h2 class="section-title">Coming <span>Soon</span></h2>
+        <a href="movies.html" class="see-all">See All →</a>
+      </div>
+      <div class="movies-grid">
+        <div class="movie-card">
+          <div class="movie-poster-placeholder">🐉</div>
+          <div class="movie-info">
+            <div class="movie-title">Dragon's Last Stand</div>
+            <div class="movie-meta"><span class="movie-genre">Fantasy / Action</span><span class="movie-rating">⭐ ?</span></div>
+            <div><span class="movie-lang">Hindi</span><span class="movie-lang">English</span></div>
+            <button class="btn-remind">Remind Me</button>
+          </div>
+        </div>
+        <div class="movie-card">
+          <div class="movie-poster-placeholder">🔬</div>
+          <div class="movie-info">
+            <div class="movie-title">The Formula</div>
+            <div class="movie-meta"><span class="movie-genre">Thriller / Drama</span><span class="movie-rating">⭐ ?</span></div>
+            <div><span class="movie-lang">English</span></div>
+            <button class="btn-remind">Remind Me</button>
+          </div>
+        </div>
+        <div class="movie-card">
+          <div class="movie-poster-placeholder">🎭</div>
+          <div class="movie-info">
+            <div class="movie-title">Rang Birangi</div>
+            <div class="movie-meta"><span class="movie-genre">Comedy / Family</span><span class="movie-rating">⭐ ?</span></div>
+            <div><span class="movie-lang">Hindi</span></div>
+            <button class="btn-remind">Remind Me</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="offers-section">
+      <div class="section-header">
+        <h2 class="section-title">Hot <span>Offers</span></h2>
+      </div>
+      <div class="offers-grid">
+        <div class="offer-card red">
+          <span class="offer-badge">💳 Bank Offer</span>
+          <h3>50% OFF on SBI Cards</h3>
+          <p>Get flat 50% off up to ₹150 on your first booking with SBI debit or credit card.</p>
+        </div>
+        <div class="offer-card blue">
+          <span class="offer-badge">👫 Couple Deal</span>
+          <h3>Buy 1 Get 1 Free</h3>
+          <p>Every Wednesday, bring your partner and enjoy double the fun at half the price!</p>
+        </div>
+        <div class="offer-card purple">
+          <span class="offer-badge">⭐ Member Perk</span>
+          <h3>CineMax Plus Benefits</h3>
+          <p>Premium members get early access, free upgrades, and exclusive snack combos.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats-section">
+      <div class="stats-grid">
+        <div class="stat"><h2>500+</h2><p>Cinemas</p></div>
+        <div class="stat"><h2>50+</h2><p>Cities</p></div>
+        <div class="stat"><h2>10M+</h2><p>Happy Users</p></div>
+        <div class="stat"><h2>1000+</h2><p>Movies Yearly</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PAGE: FOOD
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-food">
+
+    <section class="food-hero">
+      <div>
+        <span class="hero-tag">🍽️ Fresh & Delicious</span>
+        <h1>What Are You<br/><span>Craving Today?</span></h1>
+        <p class="hero-sub" style="color:var(--muted);margin-bottom:1.5rem;">Order food & snacks delivered to your seat or doorstep</p>
+        <div class="food-search-box">
+          <i class="fa fa-search" style="color:var(--muted)"></i>
+          <input type="text" id="foodSearchInput" placeholder="Search burgers, biryani, pizza..." oninput="filterFood()"/>
+        </div>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="veg-toggle">
+        <label class="toggle-label">
+          <input type="checkbox" id="vegOnly" onchange="filterFood()"/>
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span style="font-size:0.9rem">🌿 Veg Only</span>
+        </label>
+      </div>
+      <div class="sort-select">
+        <select id="foodSort" onchange="filterFood()">
+          <option value="default">Sort by</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="rating">Rating</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="categories-section">
+      <div class="categories-row" id="foodCategories"></div>
+    </div>
+
+    <div class="menu-section">
+      <div class="section-header">
+        <h2 id="foodSectionTitle">All Items</h2>
+        <span class="item-count" id="foodItemCount"></span>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+      <div class="empty-state" id="foodEmpty" style="display:none"><span>🥺</span><p>No items found</p></div>
+    </div>
+
+    <!-- Cart FAB -->
+    <button class="cart-fab" id="cartFab" onclick="toggleCart()">
+      🛒 View Cart · <span id="cartFabCount">0</span> items · ₹<span id="cartFabTotal">0</span>
+    </button>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PAGE: HOTELS
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-hotels">
+
+    <section class="hotel-hero">
+      <div style="width:100%">
+        <span class="hotel-tag">🏨 Premium Stays</span>
+        <h1>Find Your Perfect<br/><span>Stay</span></h1>
+        <div class="hotel-search-form">
+          <div class="form-group">
+            <label><i class="fa fa-search"></i> Search Hotel</label>
+            <input type="text" id="hotelSearch" placeholder="Hotel name or location..." oninput="filterHotels()"/>
+          </div>
+          <div class="form-group">
+            <label><i class="fa fa-calendar"></i> Check-In</label>
+            <input type="date" id="checkIn" onchange="updateCheckout()"/>
+          </div>
+          <div class="form-group">
+            <label><i class="fa fa-calendar-check"></i> Check-Out</label>
+            <input type="date" id="checkOut"/>
+          </div>
+          <div class="form-group">
+            <label><i class="fa fa-users"></i> Guests</label>
+            <select id="guestCount">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+            </select>
+          </div>
+          <button class="hotel-search-btn" onclick="filterHotels()">Search Hotels</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="star-filter-bar">
+      <span class="filter-label">Filter by stars:</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="star-btn active" data-stars="all" onclick="filterByStar(this,'all')">All</button>
+        <button class="star-btn" data-stars="5" onclick="filterByStar(this,5)">⭐⭐⭐⭐⭐</button>
+        <button class="star-btn" data-stars="4" onclick="filterByStar(this,4)">⭐⭐⭐⭐</button>
+        <button class="star-btn" data-stars="3" onclick="filterByStar(this,3)">⭐⭐⭐</button>
+        <button class="star-btn" data-stars="2" onclick="filterByStar(this,2)">⭐⭐</button>
+      </div>
+    </div>
+
+    <div class="hotels-section">
+      <div class="section-header" style="padding:0 0 0.5rem">
+        <h2 class="section-title">Available <span>Hotels</span></h2>
+        <span class="item-count" id="hotelCount"></span>
+      </div>
+      <div class="hotels-grid" id="hotelsGrid"></div>
+      <div class="empty-state" id="hotelEmpty" style="display:none"><span>🏨</span><p>No hotels found</p></div>
+    </div>
+  </div>
+
+  <!-- ══ SHARED FOOTER ══ -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <span class="footer-logo">Cine<span>Max</span></span>
+        <p class="footer-about">India's most loved booking platform for movies, food & hotels. Available in 50+ cities.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Movies</h4>
+        <ul>
+          <li><a href="movies.html">Now Showing</a></li>
+          <li><a href="movies.html">Coming Soon</a></li>
+          <li><a href="movies.html">Top Rated</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="food.html">Food Menu</a></li>
+          <li><a href="hotel.html">Hotels</a></li>
+          <li><a href="offers.html">Offers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Refund Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 CineMax. All rights reserved.</p>
+      <p>Made with ❤️ for movie lovers</p>
+    </div>
+  </footer>
+
+  <!-- ══ CART PANEL (Food) ══ -->
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3>🛒 Your Order</h3>
+      <button onclick="toggleCart()"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="cart-body" id="cartItems">
+      <div class="empty-cart"><span class="ec-emoji">🍽️</span><p>Your cart is empty</p></div>
+    </div>
+    <div class="cart-footer">
+      <div class="offer-row">
+        <input type="text" id="offerInput" placeholder="Enter offer code"/>
+        <button onclick="applyOffer()">Apply</button>
+      </div>
+      <div class="cart-total" id="cartTotal" style="display:none">
+        <span>Total</span><span id="cartTotalAmt">₹0</span>
+      </div>
+      <button class="checkout-btn" onclick="placeOrder()">Place Order 🎉</button>
+    </div>
+  </div>
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+  <!-- ══ SUCCESS MODAL (shared) ══ -->
+  <div class="modal-overlay" id="successModal" style="display:none">
+    <div class="modal-card">
+      <div class="success-icon" id="successIcon">✅</div>
+      <h2 id="successTitle">Success!</h2>
+      <p id="successMsg"></p>
+      <button class="ok-btn" onclick="closeModal()">Continue</button>
+    </div>
+  </div>
+
+  <!-- ══ HOTEL BOOKING MODAL ══ -->
+  <div class="modal-overlay" id="hotelBookModal" style="display:none">
+    <div class="modal-card" style="max-width:520px;text-align:left">
+      <button class="modal-close" onclick="document.getElementById('hotelBookModal').style.display='none'"><i class="fa fa-times"></i></button>
+      <h2 style="font-family:'Playfair Display',serif;margin-bottom:1rem">Confirm Booking</h2>
+      <div id="hotelBookDetails"></div>
+      <div class="booking-field">
+        <label>Special Requests (optional)</label>
+        <textarea id="specialReq" rows="3" placeholder="Early check-in, extra bed, etc."></textarea>
+      </div>
+      <div class="offer-row">
+        <input type="text" id="hotelOfferInput" placeholder="Offer code"/>
+        <button onclick="applyHotelOffer()">Apply</button>
+      </div>
+      <div class="booking-summary" id="bookingSummary"></div>
+      <button class="confirm-btn" onclick="confirmHotelBooking()">Confirm & Pay 🏨</button>
+    </div>
+  </div>
+
+  <script>
+    // ══ PAGE SWITCHING ══
+    function switchPage(name, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('page-' + name).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    // ══ MOVIE BOOKING ══
+    function bookMovie(name, genre, emoji, lang) {
+      window.location.href = `seats.html?movie=${encodeURIComponent(name)}&genre=${encodeURIComponent(genre)}&emoji=${encodeURIComponent(emoji)}&lang=${encodeURIComponent(lang)}`;
+    }
+
+    // ══ MODAL ══
+    function showModal(icon, title, msg) {
+      document.getElementById('successIcon').textContent = icon;
+      document.getElementById('successTitle').textContent = title;
+      document.getElementById('successMsg').textContent = msg;
+      document.getElementById('successModal').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('successModal').style.display = 'none';
+    }
+
+    // ════════════════════════════════
+    // FOOD LOGIC
+    // ════════════════════════════════
+    const foodData = [
+      { id:1, name:'Paneer Tikka', cat:'Starters', emoji:'🧀', veg:true,  price:199, rating:4.5, desc:'Soft paneer cubes marinated in spicy masala, grilled to perfection.' },
+      { id:2, name:'Chicken Biryani', cat:'Rice', emoji:'🍛', veg:false, price:299, rating:4.7, desc:'Aromatic basmati rice layered with spiced chicken, slow cooked.' },
+      { id:3, name:'Veg Burger', cat:'Burgers', emoji:'🍔', veg:true,  price:149, rating:4.2, desc:'Crispy veggie patty with fresh veggies and secret sauce.' },
+      { id:4, name:'Cheese Pizza', cat:'Pizza', emoji:'🍕', veg:true,  price:349, rating:4.6, desc:'Hand-tossed pizza loaded with mozzarella and premium toppings.' },
+      { id:5, name:'Masala Chai', cat:'Drinks', emoji:'☕', veg:true,  price:49,  rating:4.8, desc:'Freshly brewed spiced tea with ginger and cardamom.' },
+      { id:6, name:'Butter Chicken', cat:'Mains', emoji:'🍗', veg:false, price:329, rating:4.9, desc:'Creamy tomato gravy with tender chicken, best with naan.' },
+      { id:7, name:'Veg Momos', cat:'Starters', emoji:'🥟', veg:true,  price:129, rating:4.4, desc:'Steamed dumplings stuffed with spiced vegetables.' },
+      { id:8, name:'Cold Coffee', cat:'Drinks', emoji:'☕', veg:true,  price:89,  rating:4.3, desc:'Chilled blended coffee with cream and chocolate drizzle.' },
+      { id:9, name:'Margherita Pizza', cat:'Pizza', emoji:'🍕', veg:true,  price:279, rating:4.5, desc:'Classic pizza with fresh basil, tomato sauce, and mozzarella.' },
+      { id:10,name:'Mutton Biryani', cat:'Rice', emoji:'🍛', veg:false, price:399, rating:4.8, desc:'Royal mutton biryani with saffron, dum cooked slowly.' },
+      { id:11,name:'Aloo Paratha', cat:'Mains', emoji:'🫓', veg:true,  price:99,  rating:4.6, desc:'Stuffed whole wheat flatbread with spiced potato filling.' },
+      { id:12,name:'Chicken Burger', cat:'Burgers', emoji:'🍔', veg:false, price:199, rating:4.5, desc:'Juicy grilled chicken patty with lettuce, tomato, and mayo.' },
+    ];
+
+    let cart = [];
+    let activeCategory = 'all';
+    let currentFoodData = [...foodData];
+
+    function initFood() {
+      const cats = ['all', ...new Set(foodData.map(f => f.cat))];
+      const row = document.getElementById('foodCategories');
+      row.innerHTML = cats.map((c,i) =>
+        `<button class="cat-chip${i===0?' active':''}" onclick="selectCategory(this,'${c}')">${c==='all'?'🍽️ All':c}</button>`
+      ).join('');
+      filterFood();
+    }
+
+    function selectCategory(btn, cat) {
+      document.querySelectorAll('.cat-chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = cat;
+      filterFood();
+    }
+
+    function filterFood() {
+      const q = document.getElementById('foodSearchInput').value.toLowerCase();
+      const vegOnly = document.getElementById('vegOnly').checked;
+      const sort = document.getElementById('foodSort').value;
+
+      let items = foodData.filter(f => {
+        const matchQ = f.name.toLowerCase().includes(q) || f.cat.toLowerCase().includes(q);
+        const matchVeg = vegOnly ? f.veg : true;
+        const matchCat = activeCategory === 'all' || f.cat === activeCategory;
+        return matchQ && matchVeg && matchCat;
+      });
+
+      if (sort === 'price_asc') items.sort((a,b) => a.price - b.price);
+      else if (sort === 'price_desc') items.sort((a,b) => b.price - a.price);
+      else if (sort === 'rating') items.sort((a,b) => b.rating - a.rating);
+
+      const grid = document.getElementById('menuGrid');
+      const empty = document.getElementById('foodEmpty');
+      document.getElementById('foodItemCount').textContent = `${items.length} items`;
+
+      if (!items.length) { grid.innerHTML=''; empty.style.display='block'; return; }
+      empty.style.display = 'none';
+      grid.innerHTML = items.map(f => `
+        <div class="food-card">
+          <div class="food-img">
+            ${f.emoji}
+            <div class="veg-dot ${f.veg?'veg':'nonveg'}"></div>
+          </div>
+          <div class="food-info">
+            <div class="food-name">${f.name}</div>
+            <div class="food-desc">${f.desc}</div>
+            <div class="food-bottom">
+              <span class="food-price">₹${f.price}</span>
+              <span class="food-rating">⭐ ${f.rating}</span>
+            </div>
+            <button class="add-btn" onclick="addToCart(${f.id})">+ Add to Cart</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const item = foodData.find(f => f.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ ...item, qty: 1 });
+      updateCartUI();
+      const fab = document.getElementById('cartFab');
+      fab.classList.add('visible');
+      fab.style.animation = 'none';
+      setTimeout(() => fab.style.animation = '', 10);
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+      if (!cart.length) document.getElementById('cartFab').classList.remove('visible');
+    }
+
+    function updateCartUI() {
+      const total = cart.reduce((s,c) => s + c.price*c.qty, 0);
+      const count = cart.reduce((s,c) => s + c.qty, 0);
+      document.getElementById('cartFabCount').textContent = count;
+      document.getElementById('cartFabTotal').textContent = total;
+
+      const body = document.getElementById('cartItems');
+      const totalEl = document.getElementById('cartTotal');
+      const amt = document.getElementById('cartTotalAmt');
+
+      if (!cart.length) {
+        body.innerHTML = '<div class="empty-cart"><span class="ec-emoji">🍽️</span><p>Your cart is empty</p></div>';
+        totalEl.style.display = 'none';
+        return;
+      }
+      totalEl.style.display = 'flex';
+      amt.textContent = `₹${total}`;
+      body.innerHTML = cart.map(c => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <div class="ci-name">${c.emoji} ${c.name}</div>
+            <div class="ci-price">₹${c.price * c.qty}</div>
+          </div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(${c.id},-1)">−</button>
+            <span>${c.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${c.id},1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart() {
+      const panel = document.getElementById('cartPanel');
+      const overlay = document.getElementById('cartOverlay');
+      panel.classList.toggle('open');
+      overlay.classList.toggle('show');
+    }
+
+    function applyOffer() {
+      const code = document.getElementById('offerInput').value.trim().toUpperCase();
+      if (code === 'CINE50') showModal('🎉','Offer Applied!','50% off up to ₹100 applied to your order!');
+      else showModal('❌','Invalid Code','Please enter a valid offer code.');
+    }
+
+    function placeOrder() {
+      if (!cart.length) { showModal('🛒','Cart Empty','Please add items before placing order.'); return; }
+      cart = [];
+      updateCartUI();
+      document.getElementById('cartFab').classList.remove('visible');
+      toggleCart();
+      showModal('✅','Order Placed!','Your food order has been placed. Estimated time: 30–40 mins.');
+    }
+
+    // ════════════════════════════════
+    // HOTEL LOGIC
+    // ════════════════════════════════
+    const hotelData = [
+      { id:1, name:'The Grand Royale', loc:'Mall Road, Ludhiana', stars:5, emoji:'🏰', price:4999, rating:4.9, amenities:['WiFi','Pool','Spa','Gym'], badge:'Luxury' },
+      { id:2, name:'Hotel Comfort Inn', loc:'GT Road, Ludhiana', stars:3, emoji:'🏨', price:1499, rating:4.2, amenities:['WiFi','Parking','AC'], badge:'Budget' },
+      { id:3, name:'Pearl Continental', loc:'Ferozepur Road, Ludhiana', stars:4, emoji:'🌟', price:2999, rating:4.6, amenities:['WiFi','Restaurant','Pool'], badge:'Popular' },
+      { id:4, name:'Lemon Tree Premier', loc:'Sarabha Nagar, Ludhiana', stars:4, emoji:'🍋', price:3499, rating:4.5, amenities:['WiFi','Bar','Gym','Pool'], badge:'Top Rated' },
+      { id:5, name:'Hotel Maharaja', loc:'Clock Tower, Ludhiana', stars:3, emoji:'👑', price:999,  rating:4.0, amenities:['WiFi','Parking'], badge:'Value' },
+      { id:6, name:'Hyatt Regency', loc:'Chandigarh Road, Ludhiana', stars:5, emoji:'💎', price:6999, rating:4.8, amenities:['WiFi','Pool','Spa','Gym','Bar'], badge:'Premium' },
+    ];
+
+    let starFilter = 'all';
+    let selectedHotel = null;
+
+    function initHotels() {
+      const today = new Date();
+      const tomorrow = new Date(); tomorrow.setDate(today.getDate() + 1);
+      document.getElementById('checkIn').min = today.toISOString().split('T')[0];
+      document.getElementById('checkIn').value = today.toISOString().split('T')[0];
+      document.getElementById('checkOut').min = tomorrow.toISOString().split('T')[0];
+      document.getElementById('checkOut').value = tomorrow.toISOString().split('T')[0];
+      renderHotels(hotelData);
+    }
+
+    function updateCheckout() {
+      const ci = document.getElementById('checkIn').value;
+      if (ci) {
+        const next = new Date(ci); next.setDate(next.getDate() + 1);
+        document.getElementById('checkOut').min = next.toISOString().split('T')[0];
+        if (document.getElementById('checkOut').value <= ci)
+          document.getElementById('checkOut').value = next.toISOString().split('T')[0];
+      }
+    }
+
+    function filterHotels() {
+      const q = document.getElementById('hotelSearch').value.toLowerCase();
+      let items = hotelData.filter(h => {
+        const matchQ = h.name.toLowerCase().includes(q) || h.loc.toLowerCase().includes(q);
+        const matchStar = starFilter === 'all' || h.stars == starFilter;
+        return matchQ && matchStar;
+      });
+      renderHotels(items);
+    }
+
+    function filterByStar(btn, stars) {
+      document.querySelectorAll('.star-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      starFilter = stars;
+      filterHotels();
+    }
+
+    function renderHotels(items) {
+      const grid = document.getElementById('hotelsGrid');
+      const empty = document.getElementById('hotelEmpty');
+      document.getElementById('hotelCount').textContent = `${items.length} hotels`;
+      if (!items.length) { grid.innerHTML=''; empty.style.display='block'; return; }
+      empty.style.display = 'none';
+      grid.innerHTML = items.map(h => `
+        <div class="hotel-card">
+          <div class="hotel-img">
+            ${h.emoji}
+            <div class="hotel-stars">${'⭐'.repeat(h.stars)}</div>
+            <div class="hotel-badge">${h.badge}</div>
+          </div>
+          <div class="hotel-info">
+            <div class="hotel-name">${h.name}</div>
+            <div class="hotel-loc"><i class="fa fa-map-marker-alt" style="color:var(--muted);margin-right:4px"></i>${h.loc}</div>
+            <div class="hotel-amenities">${h.amenities.map(a=>`<span class="amenity-tag">${a}</span>`).join('')}</div>
+            <div class="hotel-bottom">
+              <div class="hotel-price">₹${h.price.toLocaleString()} <span>/ night</span></div>
+              <div class="hotel-rating">⭐ ${h.rating}</div>
+            </div>
+            <button class="book-hotel-btn" onclick="openHotelBook(${h.id})">Book Now</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openHotelBook(id) {
+      selectedHotel = hotelData.find(h => h.id === id);
+      const ci = document.getElementById('checkIn').value || 'Not set';
+      const co = document.getElementById('checkOut').value || 'Not set';
+      const guests = document.getElementById('guestCount').value;
+
+      let nights = 1;
+      if (ci && co) {
+        const d1 = new Date(ci), d2 = new Date(co);
+        nights = Math.max(1, Math.round((d2-d1)/(1000*60*60*24)));
+      }
+      const total = selectedHotel.price * nights;
+
+      document.getElementById('hotelBookDetails').innerHTML = `
+        <div class="booking-summary" style="margin-bottom:1rem">
+          <div class="bs-row"><span>${selectedHotel.emoji} ${selectedHotel.name}</span><span>${'⭐'.repeat(selectedHotel.stars)}</span></div>
+          <div class="bs-row"><span>📍 ${selectedHotel.loc}</span></div>
+          <div class="bs-row"><span>📅 ${ci} → ${co}</span><span>${nights} night(s)</span></div>
+          <div class="bs-row"><span>👥 ${guests} Guest(s)</span></div>
+        </div>
+      `;
+      document.getElementById('bookingSummary').innerHTML = `
+        <div class="bs-row"><span>₹${selectedHotel.price} × ${nights} night(s)</span><span>₹${total}</span></div>
+        <div class="bs-row"><span>Taxes & Fees</span><span>₹${Math.round(total*0.18)}</span></div>
+        <div class="bs-row total"><span>Total</span><span>₹${total + Math.round(total*0.18)}</span></div>
+      `;
+      document.getElementById('hotelBookModal').style.display = 'flex';
+    }
+
+    function applyHotelOffer() {
+      const code = document.getElementById('hotelOfferInput').value.trim().toUpperCase();
+      if (code === 'HOTEL20') showModal('🎉','Offer Applied!','20% off applied on your hotel booking!');
+      else showModal('❌','Invalid Code','Please enter a valid offer code.');
+    }
+
+    function confirmHotelBooking() {
+      if (!selectedHotel) return;
+      document.getElementById('hotelBookModal').style.display = 'none';
+      showModal('🎉','Booking Confirmed!',`Your stay at ${selectedHotel.name} is confirmed. Check your email for details!`);
+    }
+
+    // ══ INIT ══
+    initFood();
+    initHotels();
+  </script>
+  
+
+<script>
+const TMDB_TOKEN = 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhMTY4ZTI5NjU1ZTVjMjFlMDhhMTY2ZjRmNzhmZDExNiIsIm5iZiI6MTc3ODIyNzQzMC44NjIwMDAyLCJzdWIiOiI2OWZkOThlNmEzODEzZjU5OGNhYTk3MTIiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.ELUCUHEurrJ6VDLFKAvkV-kYBdrWrYeC9lueZRuJoJ0';
+const TMDB_GENRES = {28:'Action',35:'Comedy',18:'Drama',27:'Horror',10749:'Romance',878:'Sci-Fi',12:'Adventure',80:'Crime',53:'Thriller'};
+
+function getTMDBGenre(ids) {
+  if (!ids) return '';
+  return ids.slice(0,2).map(id => TMDB_GENRES[id] || '').filter(Boolean).join(' / ');
+}
+
+(async () => {
+  const res = await fetch('https://api.themoviedb.org/3/movie/popular?language=en-US&page=1', {
+    headers: { Authorization: `Bearer ${TMDB_TOKEN}` }
+  });
+  const data = await res.json();
+  const movies = (data.results || []).slice(0, 5);
+  const grid = document.getElementById('homeMoviesGrid');
+  if (!grid) return;
+  grid.innerHTML = movies.map(m => {
+    const poster = m.poster_path
+      ? `<img src="https://image.tmdb.org/t/p/w342${m.poster_path}" alt="${m.title}" style="width:100%;height:200px;object-fit:cover;display:block;"/>`
+      : `<div class="movie-poster-placeholder">🎬</div>`;
+    const rating = m.vote_average ? m.vote_average.toFixed(1) : 'N/A';
+    const genre = getTMDBGenre(m.genre_ids);
+    const safeTitle = m.title.replace(/'/g,"\\'");
+    return `
+      <div class="movie-card">
+        ${poster}
+        <div class="movie-info">
+          <div class="movie-title">${m.title}</div>
+          <div class="movie-meta">
+            <span class="movie-genre">${genre}</span>
+            <span class="movie-rating">⭐ ${rating}</span>
+          </div>
+          <div><span class="movie-lang">English</span></div>
+          <button class="btn-book" onclick="bookMovie('${safeTitle}','${genre}','🎬','English')">Book Tickets</button>
+        </div>
+      </div>`;
+  }).join('');
+})();
+</script>
+
+</body>
+
+</body>
+</html>

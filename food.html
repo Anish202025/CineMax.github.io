@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Menu | BookMyShow</title>
+  <link rel="stylesheet" href="food.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <a href="index.html" class="logo">🎬 BookIt</a>
+  <div class="nav-links">
+    <a href="index.html">Movies</a>
+    <a href="food.html" class="active">Food</a>
+    <a href="hotel.html">Hotels</a>
+    <a href="offers.html">Offers</a>
+  </div>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="toggleCart()">
+      <i class="fa fa-shopping-basket"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <a href="login.html" class="btn-login" id="loginBtn">Login</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="food-hero">
+  <div class="hero-content">
+    <p class="hero-tag">🍽️ Fresh & Delicious</p>
+    <h1>What Are You<br/><span>Craving Today?</span></h1>
+    <p class="hero-sub">Order food & snacks delivered to your seat or doorstep</p>
+    <div class="search-box">
+      <i class="fa fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search burgers, biryani, pizza..." oninput="filterItems()"/>
+    </div>
+  </div>
+</section>
+
+<!-- VEG TOGGLE -->
+<div class="filter-bar">
+  <div class="veg-toggle">
+    <label class="toggle-label">
+      <input type="checkbox" id="vegOnly" onchange="filterItems()"/>
+      <span class="toggle-track">
+        <span class="toggle-thumb"></span>
+      </span>
+      <span class="toggle-text">🌿 Veg Only</span>
+    </label>
+  </div>
+  <div class="sort-select">
+    <select id="sortSelect" onchange="filterItems()">
+      <option value="default">Sort by</option>
+      <option value="price_asc">Price: Low to High</option>
+      <option value="price_desc">Price: High to Low</option>
+      <option value="rating">Rating</option>
+    </select>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories-section">
+  <div class="categories-row" id="categoriesRow">
+    <button class="cat-chip active" data-id="all" onclick="selectCategory(this, 'all')">🍽️ All</button>
+    <!-- Dynamically loaded -->
+  </div>
+</section>
+
+<!-- MENU GRID -->
+<section class="menu-section">
+  <div class="section-header">
+    <h2 id="sectionTitle">All Items</h2>
+    <span class="item-count" id="itemCount"></span>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <!-- items loaded dynamically -->
+  </div>
+  <div class="empty-state" id="emptyState" style="display:none">
+    <span>🥺</span><p>No items found</p>
+  </div>
+</section>
+
+<!-- FLOATING CART -->
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h3>🛒 Your Order</h3>
+    <button onclick="toggleCart()"><i class="fa fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-offer">
+    <input type="text" id="offerInput" placeholder="Enter offer code"/>
+    <button onclick="applyOffer()">Apply</button>
+  </div>
+  <div class="cart-summary" id="cartSummary"></div>
+  <button class="checkout-btn" onclick="placeOrder()">Place Order 🎉</button>
+</div>
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- ORDER SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal" style="display:none">
+  <div class="modal-card">
+    <div class="success-icon">✅</div>
+    <h2>Order Placed!</h2>
+    <p id="successMsg"></p>
+    <p class="eta">🕐 Estimated time: <strong>30–40 mins</strong></p>
+    <button onclick="closeModal()">Continue Ordering</button>
+  </div>
+</div>
+
+<script src="food.js"></script>
+</body>
+</html>
